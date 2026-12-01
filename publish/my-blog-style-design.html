@@ -3637,7 +3637,6 @@ Album 页面会引用 88x31 的 lucida 图标，但是图标默认会包裹 figu
 
 <div class="org-src-container">
 <pre class="src src-css"><code><span class="org-css-selector">#caravan</span> {
-  <span class="org-css-property">z-index</span>: -1;
   <span class="org-css-property">display</span>: block;
   <span class="org-css-property">position</span>: absolute;
   <span class="org-css-property">left</span>: -160px;
@@ -3645,6 +3644,41 @@ Album 页面会引用 88x31 的 lucida 图标，但是图标默认会包裹 figu
   <span class="org-variable-name">--color-rudolph</span>: <span class="custom-3">#C41E3A</span>;
   <span class="org-variable-name">--dark-color-reindeer</span>: <span class="custom-2">#F9C704</span>;
   <span class="org-variable-name">--dark-color-rudolph</span>: <span class="custom-1">#FF6B84</span>;
+
+  &amp;::after {
+    <span class="org-css-property">content</span>: <span class="org-string">""</span>;
+    <span class="org-css-property">position</span>: absolute;
+    <span class="org-css-property">display</span>: inline-block;
+    <span class="org-css-property">width</span>: 150px;
+    <span class="org-css-property">height</span>: 50px;
+  }
+  <span class="org-builtin">@media</span> (pointer: fine) and (hover: hover) {
+    &amp;:hover {
+      <span class="org-css-property">animation-play-state</span>: paused;
+
+      &amp; div {
+        <span class="org-css-property">animation-play-state</span>: paused;
+      }
+
+      <span class="org-css-selector">.greet::before</span> {
+        <span class="org-css-property">content</span>: <span class="org-string">"Have Yourself A Merry Little Christmas! Hohoho~"</span>;
+        <span class="org-css-property">display</span>: inline-block;
+        <span class="org-css-property">position</span>: absolute;
+        <span class="org-css-property">transform</span>: rotate(-2.5deg);
+        <span class="org-css-property">left</span>: 50%;
+        <span class="org-css-property">bottom</span>: calc(100% + 0.5rem);
+        <span class="org-css-property">transform</span>: translateX(-50%) rotate(-2.5deg);
+        <span class="org-css-property">width</span>: 200px;
+
+        <span class="org-builtin">@supports</span> (position-anchor: <span class="org-variable-name">--sleigh</span>) {
+          <span class="org-css-property">inset</span>: auto;
+          <span class="org-css-property">transform</span>: rotate(-2.5deg);
+          <span class="org-css-property">position-anchor</span>: <span class="org-variable-name">--sleigh</span>;
+          <span class="org-css-property">position-area</span>: block-start center;
+        }
+      }
+    }
+  }
 
   <span class="org-css-selector">div</span> {
     <span class="org-css-property">position</span>: absolute;
@@ -3670,6 +3704,8 @@ Album 页面会引用 88x31 的 lucida 图标，但是图标默认会包裹 figu
   }
 
   <span class="org-css-selector">#sleigh</span> {
+    <span class="org-css-property">anchor-name</span>: <span class="org-variable-name">--sleigh</span>;
+
     &amp;:before {
       <span class="org-css-property">content</span>: <span class="org-string">"J"</span>;
       <span class="org-css-property">transform</span>: scaleX(1.2) rotate(90deg);
@@ -3865,7 +3901,7 @@ Album 页面会引用 88x31 的 lucida 图标，但是图标默认会包裹 figu
 <p>若文章對你有帮助，也可以考慮 <a href="https://taxodium.ink/support-me.html">支持我</a>。</p>
 <p>所有原创內容均遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a>，</p>
 <p>所有源代碼以及内聯文檔遵循 <a href="https://www.gnu.org/licenses/agpl-3.0.en.html">AGPL v3</a>。</p>
-<p><time class="dt-published" datetime="2026-04-10 Fri 09:52">2026-04-10</time> 〜 <time class="dt-updated" datetime="2026-12-01 Tue 16:39">2026-12-01</time></p>
+<p><time class="dt-published" datetime="2026-04-10 Fri 09:52">2026-04-10</time> 〜 <time class="dt-updated" datetime="2026-12-01 Tue 20:23">2026-12-01</time></p>
 <a href="/my-blog-style-design.txt">純文本版本</a> <a href="/my-blog-style-design.org">原始 org 文件</a>
 </footer><script src="/js/code-enhanced.js" defer></script>
 <script src="/js/code-highlighted.js" defer></script>

@@ -3472,7 +3472,6 @@ Album 页面会引用 88x31 的 lucida 图标，但是图标默认会包裹 figu
 
 #+begin_src css
   #caravan {
-    z-index: -1;
     display: block;
     position: absolute;
     left: -160px;
@@ -3480,6 +3479,41 @@ Album 页面会引用 88x31 的 lucida 图标，但是图标默认会包裹 figu
     --color-rudolph: #C41E3A;
     --dark-color-reindeer: #F9C704;
     --dark-color-rudolph: #FF6B84;
+
+    &::after {
+      content: "";
+      position: absolute;
+      display: inline-block;
+      width: 150px;
+      height: 50px;
+    }
+    @media (pointer: fine) and (hover: hover) {
+      &:hover {
+        animation-play-state: paused;
+
+        & div {
+          animation-play-state: paused;
+        }
+
+        .greet::before {
+          content: "Have Yourself A Merry Little Christmas! Hohoho~";
+          display: inline-block;
+          position: absolute;
+          transform: rotate(-2.5deg);
+          left: 50%;
+          bottom: calc(100% + 0.5rem);
+          transform: translateX(-50%) rotate(-2.5deg);
+          width: 200px;
+
+          @supports (position-anchor: --sleigh) {
+            inset: auto;
+            transform: rotate(-2.5deg);
+            position-anchor: --sleigh;
+            position-area: block-start center;
+          }
+        }
+      }
+    }
 
     div {
       position: absolute;
@@ -3505,6 +3539,8 @@ Album 页面会引用 88x31 的 lucida 图标，但是图标默认会包裹 figu
     }
 
     #sleigh {
+      anchor-name: --sleigh;
+
       &:before {
         content: "J";
         transform: scaleX(1.2) rotate(90deg);
