@@ -2990,7 +2990,7 @@ album-wall.css
   | }
   | 
   | #content:has(#light-up:checked) {
-  |   figure {
+  |   figure img {
   |     filter: none;
   |     transition-delay: calc(sibling-index() * 50ms);
   |   }
@@ -3035,8 +3035,8 @@ album-wall.css
   |   }
   | 
   |   @media (pointer: fine) and (hover: hover) {
-  |     figure:has(a:focus),
-  |     figure:hover {
+  |     figure:has(a:focus) img,
+  |     figure:hover img {
   |       filter: none;
   |     }
   |   }
@@ -3048,11 +3048,19 @@ album-wall.css
   |   figure {
   |     margin: 0;
   |     position: relative;
-  |     transition:
-  |       opacity 0.8s ease-in-out,
-  |       filter 1.5s ease-in-out,
-  |       display 0.25s allow-discrete ease-in-out;
-  |     filter: grayscale(0.95) sepia(.05) blur(.55px);
+  | 
+  |     img {
+  |       transition:
+  |         opacity 0.8s ease-in-out,
+  |         filter 1.5s ease-in-out,
+  |         display 0.25s allow-discrete ease-in-out;
+  | 
+  |       filter: grayscale(0.95) sepia(.05) blur(.55px);
+  | 
+  |       @media screen and (width <= 400px) {
+  |         filter: none;
+  |       }
+  |     }
   | 
   |     figcaption {
   |       color: var(--color-text-secondary);
@@ -3064,13 +3072,7 @@ album-wall.css
   |       }
   |     }
   | 
-  |     @starting-style {
-  |       opacity: 0;
-  |     }
   | 
-  |     @media screen and (width <= 400px) {
-  |       filter: none;
-  |     }
   |   }
   | 
   |   img {
