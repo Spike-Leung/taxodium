@@ -2940,6 +2940,10 @@ Album 页面会引用 88x31 的 lucida 图标，但是图标默认会包裹 figu
 [[denote:20251031T215229][Album Wall]] 页面的特殊样式。
 
 #+begin_src css
+  #content header {
+    font-family: "Rock Salt", var(--font-family);
+  }
+
   .figure-number {
     display: none;
   }
@@ -2963,9 +2967,8 @@ Album 页面会引用 88x31 的 lucida 图标，但是图标默认会包裹 figu
   }
 
   #content:has(#light-up:checked) {
-    figure img {
+    figure {
       filter: none;
-      transition-delay: calc(sibling-index() * 50ms);
     }
   }
 
@@ -2985,6 +2988,7 @@ Album 页面会引用 88x31 的 lucida 图标，但是图标默认会包裹 figu
     inset-inline: 50%;
     margin-inline: -49.5vw;
     margin-block-start: 1rem;
+    font-family: "Schoolbell", var(--font-family);
 
     @media screen and (width <= 1920px) {
       grid-template-columns: repeat(auto-fill, calc(20px * 12));
@@ -3008,8 +3012,8 @@ Album 页面会引用 88x31 的 lucida 图标，但是图标默认会包裹 figu
     }
 
     @media (pointer: fine) and (hover: hover) {
-      figure:has(a:focus) img,
-      figure:hover img {
+      figure:has(a:focus),
+      figure:hover {
         filter: none;
       }
     }
@@ -3021,14 +3025,16 @@ Album 页面会引用 88x31 的 lucida 图标，但是图标默认会包裹 figu
     figure {
       margin: 0;
       position: relative;
+      transition: opacity 0.5s ease-in-out, filter 1.5s ease-in-out;
+      filter: grayscale(0.95) sepia(.05) blur(.55px);
+      transition-delay: calc(sibling-index() * 80ms);
 
       img {
-        transition:
-          opacity 0.8s ease-in-out,
-          filter 1.5s ease-in-out,
-          display 0.25s allow-discrete ease-in-out;
-
-        filter: grayscale(0.95) sepia(.05) blur(.55px);
+        object-fit: cover;
+        aspect-ratio: 1;
+        width: 100%;
+        box-shadow: 5px 5px 5px 2px var(--color-box-shadow) !important;
+        border-radius: 3px;
 
         @media screen and (width <= 400px) {
           filter: none;
@@ -3045,15 +3051,9 @@ Album 页面会引用 88x31 的 lucida 图标，但是图标默认会包裹 figu
         }
       }
 
-
-    }
-
-    img {
-      object-fit: cover;
-      aspect-ratio: 1;
-      width: 100%;
-      box-shadow: 5px 5px 5px 2px var(--color-box-shadow) !important;
-      border-radius: 3px;
+      @starting-style {
+        opacity: 0;
+      }
     }
   }
 #+end_src

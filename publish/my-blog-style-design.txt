@@ -2967,6 +2967,10 @@ album-wall.css
   [Album Wall] <https://taxodium.ink/album-wall.html> 页面的特殊样式。
 
   ,----
+  | #content {
+  |   font-family: "Schoolbell";
+  | }
+  | 
   | .figure-number {
   |   display: none;
   | }
@@ -2992,7 +2996,7 @@ album-wall.css
   | #content:has(#light-up:checked) {
   |   figure img {
   |     filter: none;
-  |     transition-delay: calc(sibling-index() * 50ms);
+  |     transition-delay: calc(sibling-index() * 80ms);
   |   }
   | }
   | 
@@ -3048,13 +3052,16 @@ album-wall.css
   |   figure {
   |     margin: 0;
   |     position: relative;
+  |     transition: opacity 0.5s ease-in-out;
+  |     transition-delay: calc(sibling-index() * 80ms);
   | 
   |     img {
-  |       transition:
-  |         opacity 0.8s ease-in-out,
-  |         filter 1.5s ease-in-out,
-  |         display 0.25s allow-discrete ease-in-out;
-  | 
+  |       object-fit: cover;
+  |       aspect-ratio: 1;
+  |       width: 100%;
+  |       box-shadow: 5px 5px 5px 2px var(--color-box-shadow) !important;
+  |       border-radius: 3px;
+  |       transition: filter 1.5s ease-in-out;
   |       filter: grayscale(0.95) sepia(.05) blur(.55px);
   | 
   |       @media screen and (width <= 400px) {
@@ -3072,15 +3079,9 @@ album-wall.css
   |       }
   |     }
   | 
-  | 
-  |   }
-  | 
-  |   img {
-  |     object-fit: cover;
-  |     aspect-ratio: 1;
-  |     width: 100%;
-  |     box-shadow: 5px 5px 5px 2px var(--color-box-shadow) !important;
-  |     border-radius: 3px;
+  |     @starting-style {
+  |       opacity: 0;
+  |     }
   |   }
   | }
   `----

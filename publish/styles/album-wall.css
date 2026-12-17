@@ -1,3 +1,7 @@
+#content header {
+  font-family: "Rock Salt", var(--font-family);
+}
+
 .figure-number {
   display: none;
 }
@@ -21,9 +25,8 @@
 }
 
 #content:has(#light-up:checked) {
-  figure img {
+  figure {
     filter: none;
-    transition-delay: calc(sibling-index() * 50ms);
   }
 }
 
@@ -43,6 +46,7 @@
   inset-inline: 50%;
   margin-inline: -49.5vw;
   margin-block-start: 1rem;
+  font-family: "Schoolbell", var(--font-family);
 
   @media screen and (width <= 1920px) {
     grid-template-columns: repeat(auto-fill, calc(20px * 12));
@@ -66,8 +70,8 @@
   }
 
   @media (pointer: fine) and (hover: hover) {
-    figure:has(a:focus) img,
-    figure:hover img {
+    figure:has(a:focus),
+    figure:hover {
       filter: none;
     }
   }
@@ -79,14 +83,16 @@
   figure {
     margin: 0;
     position: relative;
+    transition: opacity 0.5s ease-in-out, filter 1.5s ease-in-out;
+    filter: grayscale(0.95) sepia(.05) blur(.55px);
+    transition-delay: calc(sibling-index() * 80ms);
 
     img {
-      transition:
-        opacity 0.8s ease-in-out,
-        filter 1.5s ease-in-out,
-        display 0.25s allow-discrete ease-in-out;
-
-      filter: grayscale(0.95) sepia(.05) blur(.55px);
+      object-fit: cover;
+      aspect-ratio: 1;
+      width: 100%;
+      box-shadow: 5px 5px 5px 2px var(--color-box-shadow) !important;
+      border-radius: 3px;
 
       @media screen and (width <= 400px) {
         filter: none;
@@ -103,15 +109,9 @@
       }
     }
 
-
-  }
-
-  img {
-    object-fit: cover;
-    aspect-ratio: 1;
-    width: 100%;
-    box-shadow: 5px 5px 5px 2px var(--color-box-shadow) !important;
-    border-radius: 3px;
+    @starting-style {
+      opacity: 0;
+    }
   }
 }
 
