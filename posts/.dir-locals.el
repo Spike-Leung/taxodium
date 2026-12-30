@@ -17,6 +17,6 @@
 #+email: l-yanlei@hotmail.com
 #+options: ^:{}
 #+startup: content hideblocks
-\n"))))
-
-((dired-mode . ((eval . (diredfl-mode -1)))))
+\n")))
+ (dired-mode . ((eval . (diredfl-mode -1))))
+ (org-mode . ((org-refile-targets . ((nil . (:maxlevel . 5)))))))
