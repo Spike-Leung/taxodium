@@ -83,14 +83,6 @@
 <div id="outline-container-935EFF1D-8943-49AB-B2D6-73B6D5210E66" class="outline-3">
 <h3 id="935EFF1D-8943-49AB-B2D6-73B6D5210E66">@layer base</h3>
 <div class="outline-text-3" id="text-935EFF1D-8943-49AB-B2D6-73B6D5210E66"></div>
-<div id="outline-container-4946694D-2BC5-45D8-B5A9-4C03B115ED2F" class="outline-4">
-<h4 id="4946694D-2BC5-45D8-B5A9-4C03B115ED2F">layer start</h4>
-<div class="outline-text-4" id="text-4946694D-2BC5-45D8-B5A9-4C03B115ED2F"><div class="org-src-container">
-<pre class="src src-css"><code><span class="org-builtin">@layer</span> base {
-</code></pre>
-</div>
-</div>
-</div>
 <div id="outline-container-76B11972-527A-4B54-BCF7-90C0AF167044" class="outline-4">
 <h4 id="76B11972-527A-4B54-BCF7-90C0AF167044">Variable</h4>
 <div class="outline-text-4" id="text-76B11972-527A-4B54-BCF7-90C0AF167044"><p>
@@ -1293,35 +1285,45 @@ org-publish 渲染的 HTML，在嵌套 list 的时候，有的内容会用 <code
 </p>
 
 <div class="org-src-container">
-<pre class="src src-css"><code><span class="org-builtin">@layer</span> print {
-  <span class="org-builtin">@media</span> print {
-    <span class="org-css-selector">html</span> {
-      <span class="org-css-property">font-size</span>: 16px;
-    }
+<pre class="src src-css"><code><span class="org-builtin">@media</span> print {
+  <span class="org-css-selector">html</span> {
+    <span class="org-css-property">font-size</span>: 16px;
+  }
 
-    <span class="org-css-selector">body</span> {
-      <span class="org-css-property">background-image</span>: none;
-      <span class="org-css-property">margin</span>: 0;
-      <span class="org-css-property">max-width</span>: 100vw;
-    }
+  <span class="org-css-selector">body</span> {
+    <span class="org-css-property">background-image</span>: none;
+    <span class="org-css-property">margin</span>: 0;
+    <span class="org-css-property">max-width</span>: 100vw;
+  }
 
-    <span class="org-css-selector">#preamble,</span>
-<span class="org-css-selector">    #postamble,</span>
-<span class="org-css-selector">    #back-to-top,</span>
-<span class="org-css-selector">    .code-copy-btn</span>
-    {
-      <span class="org-css-property">display</span>: none;
-    }
+  <span class="org-css-selector">#preamble,</span>
+<span class="org-css-selector">  #postamble,</span>
+<span class="org-css-selector">  #back-to-top,</span>
+<span class="org-css-selector">  .code-copy-btn</span> {
+    <span class="org-css-property">display</span>: none;
+  }
 
-    <span class="org-css-selector">a::after</span> {
-      <span class="org-css-property">word-break</span>: break-all;
-      <span class="org-css-property">content</span>: <span class="org-string">" ("</span> attr(href) <span class="org-string">")"</span>;
-    }
+  <span class="org-css-selector">a::after</span> {
+    <span class="org-css-property">word-break</span>: break-all;
+    <span class="org-css-property">content</span>: <span class="org-string">" ("</span> attr(href) <span class="org-string">")"</span>;
+  }
 
-    <span class="org-comment-delimiter">/* </span><span class="org-comment">&#37096;&#20998;&#38142;&#25509;&#24847;&#20041;&#19981;&#22823;&#65292;&#19981;&#38656;&#35201;&#23637;&#31034;&#20986;&#26469;</span><span class="org-comment-delimiter"> */</span>
-    <span class="org-css-property">a</span>:where(.footref, .footnum)::after,
-    <span class="org-css-selector">#table-of-contents a::after</span> {
-      <span class="org-css-property">content</span>: <span class="org-string">""</span>;
+  <span class="org-comment-delimiter">/* </span><span class="org-comment">&#37096;&#20998;&#38142;&#25509;&#24847;&#20041;&#19981;&#22823;&#65292;&#19981;&#38656;&#35201;&#23637;&#31034;&#20986;&#26469;</span><span class="org-comment-delimiter"> */</span>
+  <span class="org-css-property">a</span>:where(.footref, .footnum)::after,
+  <span class="org-css-selector">#table-of-contents a::after</span> {
+    <span class="org-css-property">content</span>: <span class="org-string">""</span>;
+  }
+
+  <span class="org-comment-delimiter">/* </span><span class="org-comment">&#31227;&#38500; Sidenote&#65292;&#39023;&#31034; Footnote&#65292;&#24182;&#25269;&#37559;&#19968;&#20123; Sidenote &#23565; Footnote &#30340;&#27171;&#24335;&#24433;&#38911;</span><span class="org-comment-delimiter"> */</span>
+  <span class="org-css-selector">.sidenote</span> {
+    <span class="org-css-property">display</span>: none;
+  }
+
+  <span class="org-css-selector">#footnotes</span> {
+    <span class="org-css-property">display</span>: block<span class="org-builtin">!important</span>;
+
+    <span class="org-css-selector">.footdef</span> {
+      <span class="org-css-property">margin-inline</span>: 0<span class="org-builtin">!important</span>;
     }
   }
 }
@@ -3912,7 +3914,7 @@ Album 页面会引用 88x31 的 lucida 图标，但是图标默认会包裹 figu
 <p>若文章對你有帮助，也可以考慮 <a href="https://taxodium.ink/support-me.html">支持我</a>。</p>
 <p>所有原创內容均遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a>，</p>
 <p>所有源代碼以及内聯文檔遵循 <a href="https://www.gnu.org/licenses/agpl-3.0.en.html">AGPL v3</a>。</p>
-<p><time class="dt-published" datetime="2026-04-10 Fri 09:52">2026-04-10</time> 〜 <time class="dt-updated" datetime="2027-01-02 Sat 07:32">2027-01-02</time></p>
+<p><time class="dt-published" datetime="2026-04-10 Fri 09:52">2026-04-10</time> 〜 <time class="dt-updated" datetime="2027-01-02 Sat 09:28">2027-01-02</time></p>
 <a href="/my-blog-style-design.txt">純文本版本</a> <a href="/my-blog-style-design.org">原始 org 文件</a>
 </footer><script src="/js/code-enhanced.js" defer></script>
 <script src="/js/code-highlighted.js" defer></script>

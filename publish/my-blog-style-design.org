@@ -1183,35 +1183,45 @@ org-publish 渲染的 HTML，在嵌套 list 的时候，有的内容会用 ~<p>~
 更多可以参考 [[denote:20230531T135603][关于页面打印]]。
 
 #+begin_src css
-  @layer print {
-    @media print {
-      html {
-        font-size: 16px;
-      }
+  @media print {
+    html {
+      font-size: 16px;
+    }
 
-      body {
-        background-image: none;
-        margin: 0;
-        max-width: 100vw;
-      }
+    body {
+      background-image: none;
+      margin: 0;
+      max-width: 100vw;
+    }
 
-      #preamble,
-      #postamble,
-      #back-to-top,
-      .code-copy-btn
-      {
-        display: none;
-      }
+    #preamble,
+    #postamble,
+    #back-to-top,
+    .code-copy-btn {
+      display: none;
+    }
 
-      a::after {
-        word-break: break-all;
-        content: " (" attr(href) ")";
-      }
+    a::after {
+      word-break: break-all;
+      content: " (" attr(href) ")";
+    }
 
-      /* 部分链接意义不大，不需要展示出来 */
-      a:where(.footref, .footnum)::after,
-      #table-of-contents a::after {
-        content: "";
+    /* 部分链接意义不大，不需要展示出来 */
+    a:where(.footref, .footnum)::after,
+    #table-of-contents a::after {
+      content: "";
+    }
+
+    /* 移除 Sidenote，顯示 Footnote，并抵銷一些 Sidenote 對 Footnote 的樣式影響 */
+    .sidenote {
+      display: none;
+    }
+
+    #footnotes {
+      display: block!important;
+
+      .footdef {
+        margin-inline: 0!important;
       }
     }
   }
